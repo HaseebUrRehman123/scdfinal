@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "4000:4000"
+    depends_on:
+      - auth-service
+      - patient-service
+      - doctor-service
+      - appointment-service
+    networks:
+      - healthcare-network
+    environment:
+      - NODE_ENV=production
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    ports:
+      - "4001:4001"
+    networks:
+      - healthcare-network
+    environment:
+      - NODE_ENV=production
+
+  patient-service:
+    build: ./patient-service
+    container_name: patient-service
+    ports:
+      - "4002:4002"
+    networks:
+      - healthcare-network
+    environment:
+      - NODE_ENV=production
+
+  doctor-service:
+    build: ./doctor-service
+    container_name: doctor-service
+    ports:
+      - "4003:4003"
+    networks:
+      - healthcare-network
+    environment:
+      - NODE_ENV=production
+
+  appointment-service:
+    build: ./appointment-service
+    container_name: appointment-service
+    ports:
+      - "4004:4004"
+    depends_on:
+      - notification-service
+    networks:
+      - healthcare-network
+    environment:
+      - NODE_ENV=production
+
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    ports:
+      - "4005:4005"
+    networks:
+      - healthcare-network
+    environment:
+      - NODE_ENV=production
+
+networks:
+  healthcare-network:
+    driver: bridge
